@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Quicksand:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-cute: "Quicksand", sans-serif;
+
+  --color-meadow-50: #f0fdf4;
+  --color-meadow-100: #dcfce7;
+  --color-meadow-200: #bbf7d0;
+  --color-meadow-600: #16a34a;
+  --color-meadow-800: #166534;
+  --color-meadow-950: #052e16;
+  
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-500: #0ea5e9;
+
+  /* Capybara Colors */
+  --color-capy-brown: #8B4513;
+  --color-capy-light: #DEB887;
+  --color-soft-yellow: #fefce8;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-meadow-50 text-meadow-950 antialiased;
+  }
+}
+
+.glass-card {
+  @apply bg-white/60 backdrop-blur-xl border border-white/40 shadow-xl rounded-[2.5rem];
+}
+
+.nature-button {
+  @apply px-8 py-4 rounded-full font-bold transition-all duration-300 flex items-center gap-2 shadow-lg active:scale-95 hover:shadow-xl;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.organic-shape {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+.meadow-gradient {
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 40%),
+    radial-gradient(circle at 80% 10%, rgba(252, 211, 77, 0.2) 0%, transparent 30%),
+    radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.05) 0%, transparent 70%),
+    linear-gradient(180deg, #ecfdf5 0%, #dcfce7 50%, #f0fdf4 100%);
+  background-attachment: fixed;
+}
+
+.forest-atmosphere {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image: 
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)),
+    url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  filter: saturate(1.1) brightness(1.05);
+}
+
+.forest-atmosphere::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.4) 0%, transparent 60%);
+  pointer-events: none;
+}
