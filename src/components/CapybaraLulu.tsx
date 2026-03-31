@@ -2,21 +2,25 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 
-// Images provided by the user - Updated to match the actual Lulu character (yellow, cute, cartoon)
+// Lulu images - 使用用户提供的真实噜噜图片
 const LULU_IMAGES = {
-  chill: "https://images.unsplash.com/photo-1559762717-99c81ac85459?auto=format&fit=crop&w=400&h=400", // Yellow cute character vibe
-  happy: "https://images.unsplash.com/photo-1559762717-99c81ac85459?auto=format&fit=crop&w=400&h=400&q=80", 
-  studying: "https://images.unsplash.com/photo-1559762717-99c81ac85459?auto=format&fit=crop&w=400&h=400&sepia=20",
-  sleepy: "https://images.unsplash.com/photo-1559762717-99c81ac85459?auto=format&fit=crop&w=400&h=400&brightness=110"
+  chill: "/lulu/lulu_chill.png", // 放松状态的噜噜
+  happy: "/lulu/lulu_happy.png", // 开心的噜噜
+  studying: "/lulu/lulu_studying.png", // 学习的噜噜
+  sleepy: "/lulu/lulu_sleepy.png", // 困倦的噜噜
+  dancing: "/lulu/lulu_dancing.png", // 跳舞的噜噜
+  excited: "/lulu/lulu_excited.png" // 兴奋的噜噜
 };
 
 export const LuluIcon = ({ className = "w-12 h-12", mood = "chill" }) => {
-  // 使用黄色可爱卡通角色的图片，匹配用户提供的“噜噜”形象
+  // 使用用户提供的真实噜噜图片
   const imageUrls: Record<string, string> = {
-    chill: "https://images.unsplash.com/photo-1559762717-99c81ac85459?auto=format&fit=crop&w=400&h=400",
-    happy: "https://images.unsplash.com/photo-1559762717-99c81ac85459?auto=format&fit=crop&w=400&h=400&q=80",
-    studying: "https://images.unsplash.com/photo-1559762717-99c81ac85459?auto=format&fit=crop&w=400&h=400&sepia=20",
-    sleepy: "https://images.unsplash.com/photo-1559762717-99c81ac85459?auto=format&fit=crop&w=400&h=400&brightness=110"
+    chill: "/lulu/lulu_chill.png",
+    happy: "/lulu/lulu_happy.png",
+    studying: "/lulu/lulu_studying.png",
+    sleepy: "/lulu/lulu_sleepy.png",
+    dancing: "/lulu/lulu_dancing.png",
+    excited: "/lulu/lulu_excited.png"
   };
 
   return (
@@ -47,6 +51,33 @@ export const LuluIcon = ({ className = "w-12 h-12", mood = "chill" }) => {
           📚
         </div>
       )}
+      {mood === 'sleepy' && (
+        <motion.div
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 3, repeat: Infinity }}
+          className="absolute top-2 left-2 text-lg z-10"
+        >
+          💤
+        </motion.div>
+      )}
+      {mood === 'dancing' && (
+        <motion.div
+          animate={{ rotate: [0, 360] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+          className="absolute -top-2 -right-2 text-xl z-10"
+        >
+          🎵
+        </motion.div>
+      )}
+      {mood === 'excited' && (
+        <motion.div
+          animate={{ scale: [1, 1.3, 1], y: [0, -5, 0] }}
+          transition={{ duration: 1, repeat: Infinity }}
+          className="absolute -top-3 -right-3 text-2xl z-10"
+        >
+          🎉
+        </motion.div>
+      )}
     </div>
   );
 };
@@ -58,7 +89,9 @@ export const CapybaraLulu = () => {
     chill: "Just chilling in the meadow...",
     happy: "The grass feels so soft! ✨",
     studying: "Focusing on my research... 💻",
-    sleepy: "Zzz... dreaming of oranges... 🍊"
+    sleepy: "Zzz... dreaming of oranges... 🍊",
+    dancing: "Dancing with the wind! 🎵",
+    excited: "So excited to see you! 🎉"
   };
 
   return (

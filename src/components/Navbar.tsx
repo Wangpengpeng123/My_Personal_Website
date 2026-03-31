@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "motion/react";
 import { Leaf, Menu, X, GraduationCap, BookOpen, Code, PenTool, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { LuluIcon } from "./CapybaraLulu";
 
 export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -9,9 +10,16 @@ export const Navbar = () => {
     <>
       <nav className="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl z-50 px-8 py-4 flex justify-between items-center glass-card">
         <div className="flex items-center gap-2 group cursor-pointer">
-          <div className="bg-meadow-100 p-2 rounded-2xl group-hover:rotate-12 transition-transform">
+          <motion.div className="bg-meadow-100 p-2 rounded-2xl group-hover:rotate-12 transition-transform">
             <Leaf className="text-meadow-600 w-6 h-6" />
-          </div>
+          </motion.div>
+          <motion.div
+            animate={{ rotate: [0, 10, -10, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="ml-2"
+          >
+            <LuluIcon className="w-8 h-8" mood="happy" />
+          </motion.div>
           <span className="font-serif text-xl font-bold tracking-tight text-meadow-900">Jonathan Wang</span>
         </div>
         

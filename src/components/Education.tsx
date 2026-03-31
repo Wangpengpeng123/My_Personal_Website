@@ -12,7 +12,7 @@ const education = [
   },
   {
     period: "2021 - 2024",
-    school: "High School",
+    school: "Xi'an Gaoxin No.1 Middle School",
     degree: "Secondary Education",
     location: "Xi'an, China",
     description: "Focused on science and mathematics with a growing interest in interdisciplinary studies."
